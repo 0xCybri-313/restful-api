@@ -1,3 +1,4 @@
+const { log } = require("console");
 const express = require("express");
 const app = express();
 const port = 3000;
@@ -9,12 +10,42 @@ app.use(express.json());
 app.set("views engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-app.set(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public")));
+
+let posts = [
+  {
+    username: "John Doe",
+    title: "My First Post",
+    content: "This is the content of my first post.",
+  },
+  {
+    username: "Jane Smith",
+    title: "Hello World",
+    content: "This is a sample post for the Hello World application.",
+  },
+  {
+    username: "Alice Johnson",
+    title: "Exploring Node.js",
+    content:
+      "Node.js is a powerful JavaScript runtime for building server-side applications.",
+  },
+];
 
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
 
-app.get("/", (req, res) => {
-  res.send("Server is running successfully");
+app.get("/posts", (req, res) => {
+  res.render("index.ejs", { posts });
+});
+
+app.get("/posts/new", (req, res) => {
+  res.render("new.ejs");
+});
+
+app.post("/posts", (req, res) => {
+  const { username, title, content } = req.body;
+  const newPost = { username, title, content };
+  posts.push(newPost);
+  res.send("Post received");
 });
