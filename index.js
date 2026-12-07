@@ -1,32 +1,37 @@
-const { log } = require("console");
-const express = require("express");
+import { v4 as uuid4 } from "uuid";
+import express from "express";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 const port = 3000;
-const path = require("path");
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.set("views engine", "ejs");
+app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static(path.join(__dirname, "public")));
 
 let posts = [
   {
-    id: 1,
+    id: uuid4(),
     username: "John Doe",
     title: "My First Post",
     content: "This is the content of my first post.",
   },
   {
-    id: 2,
+    id: uuid4(),
     username: "Jane Smith",
     title: "Hello World",
     content: "This is a sample post for the Hello World application.",
   },
   {
-    id: 3,
+    id: uuid4(),
     username: "Alice Johnson",
     title: "Exploring Node.js",
     content:
@@ -48,14 +53,24 @@ app.get("/posts/new", (req, res) => {
 
 app.post("/posts", (req, res) => {
   const { username, title, content } = req.body;
-  const newPost = { username, title, content };
+  const newPost = {
+    id: uuid4(),
+    username,
+    title,
+    content,
+  };
   posts.push(newPost);
   res.redirect("/posts");
 });
 
 app.get("/posts/:id", (req, res) => {
-  let { id } = req.params;
-  let post = posts.find((post) => post.id === parseInt(id));
-  console.log(post);
+  const { id } = req.params;
+
+  const post = posts.find((post) => post.id === id);
+
+  if (!post) {
+    return res.status(404).send("Post not found");
+  }
+
   res.render("post.ejs", { post });
 });
