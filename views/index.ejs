@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>All Post</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <header>
@@ -16,8 +16,11 @@
                 <h2 class="user">@<%= post.username %></h2>
                 <h2 class="title"><%= post.title %></h2>
                 <p class="content"><%= post.content %></p>
+                <a href="/posts/<%= post.id %>" class="btn">View Post</a>
             </div>
         <% }); %>
+
+        <a href="/posts/new" class="btn">Create New Post</a>
     </main>
   </body>
 </html>

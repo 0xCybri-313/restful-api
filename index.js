@@ -14,16 +14,19 @@ app.use(express.static(path.join(__dirname, "public")));
 
 let posts = [
   {
+    id: 1,
     username: "John Doe",
     title: "My First Post",
     content: "This is the content of my first post.",
   },
   {
+    id: 2,
     username: "Jane Smith",
     title: "Hello World",
     content: "This is a sample post for the Hello World application.",
   },
   {
+    id: 3,
     username: "Alice Johnson",
     title: "Exploring Node.js",
     content:
@@ -47,5 +50,12 @@ app.post("/posts", (req, res) => {
   const { username, title, content } = req.body;
   const newPost = { username, title, content };
   posts.push(newPost);
-  res.send("Post received");
+  res.redirect("/posts");
+});
+
+app.get("/posts/:id", (req, res) => {
+  let { id } = req.params;
+  let post = posts.find((post) => post.id === parseInt(id));
+  console.log(post);
+  res.render("post.ejs", { post });
 });
