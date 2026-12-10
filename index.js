@@ -2,12 +2,15 @@ import { v4 as uuid4 } from "uuid";
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
+import methodOverride from "method-override";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
 const port = 3000;
+
+app.use(methodOverride("_method"));
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -73,4 +76,31 @@ app.get("/posts/:id", (req, res) => {
   }
 
   res.render("post.ejs", { post });
+});
+
+app.get("/posts/:id/edit", (req, res) => {
+  const { id } = req.params;
+
+  const post = posts.find((post) => post.id === id);
+
+  if (!post) {
+    return res.status(404).send("Post not found");
+  }
+
+  res.render("edit.ejs", { post });
+});
+
+app.patch("/posts/:id", (req, res) => {
+  const { id } = req.params;
+  const newContent = req.body.content;
+
+  const post = posts.find((post) => post.id === id);
+
+  if (!post) {
+    return res.status(404).send("Post not found");
+  }
+
+  post.content = newContent;
+
+  res.redirect("/posts");
 });

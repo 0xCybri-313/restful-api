@@ -16,11 +16,22 @@
                 <h2 class="user">@<%= post.username %></h2>
                 <h2 class="title"><%= post.title %></h2>
                 <p class="content"><%= post.content %></p>
+
+                <!-- view post -->
                 <a href="/posts/<%= post.id %>" class="btn">View Post</a>
+
+                <!-- edit post -->
+                <a href="/posts/<%= post.id %>/edit" class="btn">Edit Post</a>
             </div>
         <% }); %>
 
+        <!-- create new post -->
         <a href="/posts/new" class="btn">Create New Post</a>
+
+        
+
+        <!-- delete post -->
+
     </main>
   </body>
 </html>
