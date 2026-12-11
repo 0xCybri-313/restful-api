@@ -22,6 +22,11 @@
 
                 <!-- edit post -->
                 <a href="/posts/<%= post.id %>/edit" class="btn">Edit Post</a>
+
+                <!-- delete post -->
+                <form action="/posts/<%= post.id %>?_method=DELETE" method="POST" style="display: inline ">
+                    <button type="submit" class="btn">Delete Post</button>
+                </form>
             </div>
         <% }); %>
 

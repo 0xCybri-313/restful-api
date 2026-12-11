@@ -15,6 +15,21 @@
         <h2 class="user">@<%= post.username %></h2>
         <h3 class="title">Title: <%= post.title %></h3>
         <p class="content"><%= post.content %></p>
+
+        <!-- view post -->
+        <a href="/posts" class="btn">Back to All Posts</a>
+
+        <!-- edit post -->
+        <a href="/posts/<%= post.id %>/edit" class="btn">Edit Post</a>
+
+        <!-- delete post -->
+        <form
+          action="/posts/<%= post.id %>?_method=DELETE"
+          method="POST"
+          style="display: inline"
+        >
+          <button type="submit" class="btn">Delete Post</button>
+        </form>
       </div>
     </main>
   </body>
